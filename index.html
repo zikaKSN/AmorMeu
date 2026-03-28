@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Você ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ff9eb5, #ffc0cb);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* container */
+.container {
+  text-align: center;
+  background: rgba(255,255,255,0.2);
+  padding: 20px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  width: 90%;
+  max-width: 350px;
+}
+
+/* imagem */
+img {
+  width: 100%;
+  max-width: 250px;
+  border-radius: 15px;
+  border: 3px solid white;
+  margin-bottom: 20px;
+}
+
+/* botão */
+button {
+  background: #ff4d88;
+  color: white;
+  border: none;
+  padding: 15px;
+  width: 100%;
+  font-size: 16px;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* mensagem */
+#mensagem {
+  margin-top: 20px;
+  font-size: 18px;
+  color: white;
+  font-weight: bold;
+  opacity: 0;
+}
+
+/* animação texto */
+.fade {
+  animation: aparecer 0.8s ease forwards;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* corações */
+.coracao {
+  position: absolute;
+  top: -10px;
+  color: #ff4d88;
+  font-size: 20px;
+  animation: cair linear infinite;
+}
+
+@keyframes cair {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <img src="foto.jpg">
+
+  <button onclick="mostrarMensagem()">Clique aqui ❤️</button>
+
+  <div id="mensagem"></div>
+
+  <audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+  </audio>
+
+</div>
+
+<script>
+const mensagens = [
+  "Amor, isso é pra ver se você melhora um poucoooo... 💖❤️💖",
+  "Amor, seu sorriso ilumina meus dias ✨",
+  "Eu penso em você o dia todo, você é incrivelmente especial pra mim...",
+  "Você tem um lugarzinho especial no meu coração, meu coração é todo seu 💓",
+  "Com você tudo fica melhor💖💖💖 ",
+  "Você é simplesmente a mulher da minha vida 💖",
+  "Eu tenho muita sorte de ter você, sou grato todos os dias por isso...💖",
+  "Você é minha motivação para todos os dias, eu VIVO POR VOCÊ 💖💖💖",
+  "EU TE AMOOOOO MUITOOOO MINHA MENINA, MINHA AMORECA, MINHA NAMORADA 💖💖💖💖💖💖💖"
+];
+
+let musicaTocando = false;
+let indexAtual = 0;
+
+function mostrarMensagem() {
+  const msg = document.getElementById("mensagem");
+  const botao = document.querySelector("button");
+
+  msg.classList.remove("fade");
+  void msg.offsetWidth;
+
+  msg.innerText = mensagens[indexAtual];
+  msg.classList.add("fade");
+
+  const musica = document.getElementById("musica");
+  if (!musicaTocando) {
+    musica.play();
+    musicaTocando = true;
+  }
+
+  indexAtual++;
+
+  // quando chegar na última
+  if (indexAtual >= mensagens.length) {
+    botao.style.display = "none";
+
+    setTimeout(() => {
+      msg.classList.remove("fade");
+      void msg.offsetWidth;
+      msg.innerText = "Agora espero que você melhore um pouco, EU TE AMO ❤️";
+      msg.classList.add("fade");
+    }, 3000);
+  }
+}
+
+/* criar corações */
+function criarCoracao() {
+  const coracao = document.createElement("div");
+  coracao.classList.add("coracao");
+  coracao.innerHTML = "❤️";
+
+  coracao.style.left = Math.random() * 100 + "vw";
+  coracao.style.animationDuration = (3 + Math.random() * 3) + "s";
+  coracao.style.fontSize = (15 + Math.random() * 20) + "px";
+
+  document.body.appendChild(coracao);
+
+  setTimeout(() => {
+    coracao.remove();
+  }, 6000);
+}
+
+setInterval(criarCoracao, 300);
+</script>
+
+</body>
+</html>
